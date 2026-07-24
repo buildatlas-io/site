@@ -1,3 +1,4 @@
+import Image from "next/image";
 import RevealObserver from "./components/RevealObserver";
 
 // Tailwind class strings reused across the page
@@ -154,10 +155,25 @@ export default function Home() {
       <main id="top">
         {/* ── Hero ── */}
         <header
-          className="grid items-center overflow-hidden py-[92px] max-[680px]:py-[68px] min-h-[calc(100vh-68px)]"
+          className="relative isolate grid items-center overflow-hidden py-[92px] max-[680px]:py-[68px] min-h-[calc(100vh-68px)]"
         >
+          {/* Full-bleed hero background image */}
+          <Image
+            src="/hero.png"
+            alt=""
+            aria-hidden="true"
+            fill
+            preload
+            sizes="100vw"
+            className="object-cover z-0"
+          />
+          {/* Scrim so hero copy stays legible over the image */}
           <div
-            className={`${shell} grid grid-cols-1 lg:grid-cols-[minmax(0,1.08fr)_minmax(340px,0.92fr)] items-center gap-[clamp(48px,7vw,104px)]`}
+            aria-hidden="true"
+            className="absolute inset-0 z-[1] pointer-events-none bg-[linear-gradient(90deg,oklch(7%_0.014_250_/_0.86),oklch(7%_0.014_250_/_0.55)_60%,oklch(7%_0.014_250_/_0.3))]"
+          />
+          <div
+            className={`${shell} relative z-[2] grid grid-cols-1 lg:grid-cols-[minmax(0,1.08fr)_minmax(340px,0.92fr)] items-center gap-[clamp(48px,7vw,104px)]`}
           >
             {/* Left copy */}
             <div data-reveal className={reveal}>
